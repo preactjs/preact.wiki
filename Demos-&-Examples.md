@@ -1,6 +1,5 @@
 > This pages lists a bunch of demos and examples you can use to learn Preact.
 
----
 
 ## Full Apps
 
@@ -10,7 +9,6 @@ Built with Preact & Material Design Lite.
 **[Nectarine.rocks](http://nectarine.rocks)** :peach:  
 Open-Source peach.cool app. [Github Project](https://github.com/developit/nectarine)
 
----
 
 ## Full Demos & Examples
 
@@ -27,7 +25,6 @@ Tiny hacker news client. [Github Project](https://github.com/developit/hn_minima
 2 command starter project. Preact + Webpack + LESS + CSS Modules.  
 [Github Project](https://github.com/developit/preact-boilerplate)
 
----
 
 ## Codepens
 
