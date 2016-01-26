@@ -1,4 +1,4 @@
-There two types of components in Preact: (or React)
+There two types of components in Preact: _(or React)_
 
 - Classical Components, with [lifecycle methods] and state
 - Stateless Functional Components, which are functions that accept `props` and return [JSX].
