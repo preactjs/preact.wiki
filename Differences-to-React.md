@@ -26,10 +26,12 @@ Preact actually adds a few convenient features inspired by work in the React com
 
 ## What's Missing?
 
-- [PropTypes]: Not everyone uses them, so they aren't part of Preact's core.  
-    - _PropTypes **are** supported in [preact-compat]._
 - [Contexts]: Support for `context` has been added and will be released in [3.0].
     - _Context is an experimental React feature, but has been adopted by some libraries._
+- [PropTypes]: Not everyone uses them, so they aren't part of Preact's core.
+    - _PropTypes **are** supported in [preact-compat]._
+- [Refs]: Another less common optional feature, though this one will be added in Preact in [3.0].
+    - _Relying on refs is a sign you need more, smaller components._
 - [Children]: Not necessary in Preact.
     - If you absolutely must use it, use [preact-compat].
 
@@ -46,6 +48,7 @@ There are currently a couple differences between Preact and React that are more 
 [preact-compat]: https://github.com/developit/preact-compat
 [PropTypes]: https://github.com/developit/proptypes
 [Contexts]: https://facebook.github.io/react/docs/context.html
+[Refs]: https://facebook.github.io/react/docs/more-about-refs.html
 [Children]: https://facebook.github.io/react/docs/top-level-api.html#react.children
 [ES6 Class Components]: https://facebook.github.io/react/docs/reusable-components.html#es6-classes
 [High-Order Components]: https://medium.com/@dan_abramov/mixins-are-dead-long-live-higher-order-components-94a0d2f9e750
