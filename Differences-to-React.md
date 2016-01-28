@@ -28,10 +28,10 @@ Preact actually adds a few convenient features inspired by work in the React com
 
 - [Contexts]: Support for `context` has been added and will be released in [3.0].
     - _Context is an experimental React feature, but has been adopted by some libraries._
-- [PropTypes]: Not everyone uses them, so they aren't part of Preact's core.
-    - _PropTypes **are** supported in [preact-compat]._
 - [Refs]: Another less common optional feature, though this one will be added in Preact in [3.0].
     - _Relying on refs is a sign you need more, smaller components._
+- [PropTypes]: Not everyone uses them, so they aren't part of Preact's core.
+    - _**PropTypes are supported** in [preact-compat], or you can use them manually._
 - [Children]: Not necessary in Preact.
     - If you absolutely must use it, use [preact-compat].
 
