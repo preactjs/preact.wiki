@@ -2,11 +2,13 @@ Preact itself is not intended to be a reimplementation of React.  There are diff
 
 ## What's Included?
 
-- "ES6 Class" Components
-- High-Order Components _(components that return other components from `render()`, effectively wrappers)_
-- Stateless Pure Functional Components _(functions that receive `props` as arguments and return JSX/VDOM)_
+- [ES6 Class Components]
+- [High-Order Components]  
+    - _(components that return other components from `render()`, effectively wrappers)_
+- [Stateless Pure Functional Components]  
+    - _(functions that receive `props` as arguments and return JSX/VDOM)_
 - Simple but effective Virtual DOM diffing
-- `h()`, a more generalized version of `React.createElement` _([why `h()`?](http://jasonformat.com/wtf-is-jsx))_
+- `h()`, a more generalized version of `React.createElement` _([read: why `h()`?](http://jasonformat.com/wtf-is-jsx))_
 
 
 ## What's Added?
@@ -30,3 +32,6 @@ Preact actually adds a few convenient features inspired by work in the React com
 [3.0]: https://github.com/developit/preact/milestones/3.0
 [preact-compat]: https://github.com/developit/preact-compat
 [proptypes]: https://github.com/developit/proptypes
+[ES6 Class Components]: https://facebook.github.io/react/docs/reusable-components.html#es6-classes
+[High-Order Components]: https://medium.com/@dan_abramov/mixins-are-dead-long-live-higher-order-components-94a0d2f9e750
+[Stateless Pure Functional Components]: https://facebook.github.io/react/docs/reusable-components.html#stateless-functions
