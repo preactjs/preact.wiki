@@ -4,9 +4,9 @@ Preact itself is not intended to be a reimplementation of React.  There are diff
 
 - [ES6 Class Components]
 - [High-Order Components]  
-    - _(components that return other components from `render()`, effectively wrappers)_
+    - _components that return other components from `render()`, effectively wrappers_
 - [Stateless Pure Functional Components]  
-    - _(functions that receive `props` as arguments and return JSX/VDOM)_
+    - _functions that receive `props` as arguments and return JSX/VDOM_
 - Simple but effective Virtual DOM diffing
 - `h()`, a more generalized version of `React.createElement` _([read: why `h()`?](http://jasonformat.com/wtf-is-jsx))_
 
@@ -15,7 +15,9 @@ Preact itself is not intended to be a reimplementation of React.  There are diff
 
 Preact actually adds a few convenient features inspired by work in the React community:
 
-- [Linked State] updates state when inputs change automatically
+- `this.props` and `this.state` are passed to `render()` for you  
+    - _You can still reference them manually. This is just cleaner, particularly when [destructuring]_
+- [[Linked State|Linked-State]] updates state when inputs change automatically
 - Batching of DOM updates, debounced/collated using `setTimeout(1)` _(can also use requestAnimationFrame)_
 - You can just use `class` for CSS classes. `className` is still supported, but `class` is preferred.
 - Setting `class` to an Object creates a String className containing the keys having truthy values.
@@ -24,14 +26,28 @@ Preact actually adds a few convenient features inspired by work in the React com
 
 ## What's Missing?
 
-- [PropTypes]: Not everyone uses them, so they aren't part of Preact's core. They **are** supported in [preact-compat].
+- [PropTypes]: Not everyone uses them, so they aren't part of Preact's core.  
+    - _PropTypes **are** supported in [preact-compat]._
 - [Contexts]: Support for `context` has been added and will be released in [3.0].
-- [ReactChildren]: If you absolutely must use it, use [preact-compat].
+    - _Context is an experimental React feature, but has been adopted by some libraries._
+- [Children]: Not necessary in Preact.
+    - If you absolutely must use it, use [preact-compat].
+
+
+## What's Different?
+
+There are currently a couple differences between Preact and React that are more subtle:
+
+- `render()` accepts a third argument, which is the root node to _replace_, otherwise it appends. This may change slightly in [3.0], perhaps auto-detecting that a replacement render is appropriate by inspecting the root node.
+- `setState()` is asynchronous because of batching. This is intentional and should not affect the outward-facing API.
 
 
 [3.0]: https://github.com/developit/preact/milestones/3.0
 [preact-compat]: https://github.com/developit/preact-compat
-[proptypes]: https://github.com/developit/proptypes
+[PropTypes]: https://github.com/developit/proptypes
+[Contexts]: https://facebook.github.io/react/docs/context.html
+[Children]: https://facebook.github.io/react/docs/top-level-api.html#react.children
 [ES6 Class Components]: https://facebook.github.io/react/docs/reusable-components.html#es6-classes
 [High-Order Components]: https://medium.com/@dan_abramov/mixins-are-dead-long-live-higher-order-components-94a0d2f9e750
 [Stateless Pure Functional Components]: https://facebook.github.io/react/docs/reusable-components.html#stateless-functions
+[destructuring]: http://www.2ality.com/2015/01/es6-destructuring.html
