@@ -7,23 +7,30 @@
 Built with Preact & Material Design Lite.
 
 **[Nectarine.rocks](http://nectarine.rocks)** :peach:  
-Open-Source peach.cool app. [Github Project](https://github.com/developit/nectarine)
+Open-Source peach.cool app.  
+[Github Project](https://github.com/developit/nectarine)
 
 
 ## Full Demos & Examples
 
 **[Documentation Viewer](https://documentation-viewer.firebaseapp.com)**  
-View documentation.js output online. [Github Project](https://github.com/developit/documentation-viewer)
+View documentation.js output online.  
+[Github Project](https://github.com/developit/documentation-viewer)
 
 **[TodoMVC](http://developit.github.io/preact-todomvc/)**  
-Unofficial fastest TodoMVC implementation. [Github Project](https://github.com/developit/preact-todomvc)
+Unofficial fastest TodoMVC implementation.  
+[Github Project](https://github.com/developit/preact-todomvc)
 
 **[Hacker News Minimal](https://developit.github.io/hn_minimal/)** :newspaper:  
-Tiny hacker news client. [Github Project](https://github.com/developit/hn_minimal)
+Tiny hacker news client.  
+[Github Project](https://github.com/developit/hn_minimal)
 
 **[Preact Boilerplate](https://preact-boilerplate.surge.sh)** :zap:  
 2 command starter project. Preact + Webpack + LESS + CSS Modules.  
 [Github Project](https://github.com/developit/preact-boilerplate)
+
+**[Preact Without Babel](https://github.com/developit/preact-without-babel)** :horse:  
+How to use Preact entirely without Babel, ES2015 or JSX.
 
 
 ## Codepens
