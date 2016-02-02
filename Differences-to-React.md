@@ -34,6 +34,8 @@ Preact actually adds a few convenient features inspired by work in the React com
     - _**PropTypes are supported** in [preact-compat], or you can use them manually._
 - [Children]: Not necessary in Preact.
     - If you absolutely must use it, use [preact-compat].
+- Synthetic Events: Preact's browser support target does not require this extra overhead.
+    - A full events implementation would mean more maintenance and performance concerns, and a larger API.
 
 
 ## What's Different?
