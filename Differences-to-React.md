@@ -3,11 +3,17 @@ Preact itself is not intended to be a reimplementation of React.  There are diff
 ## What's Included?
 
 - [ES6 Class Components]
+    - _classes provide an expressive way to define stateful components_
 - [High-Order Components]  
     - _components that return other components from `render()`, effectively wrappers_
 - [Stateless Pure Functional Components]  
     - _functions that receive `props` as arguments and return JSX/VDOM_
-- Simple but effective Virtual DOM diffing
+- [Contexts]: Support for `context` was added in Preact [3.0].
+    - _Context is an experimental React feature, but has been adopted by some libraries._
+- [Refs]: Support for function refs was added in Preact in [4.0]. String refs are supported in `preact-compat`.
+    - _Refs provide a way to refer to rendered elements and child components._
+- Virtual DOM Diffing
+    - _This is a given - Preact's diff is simple but effective, and **[extremely](http://developit.github.io/js-repaint-perfs/) [fast](https://localvoid.github.io/uibench/)**._
 - `h()`, a more generalized version of `React.createElement` _([read: why `h()`?](http://jasonformat.com/wtf-is-jsx))_
 
 
@@ -26,29 +32,26 @@ Preact actually adds a few convenient features inspired by work in the React com
 
 ## What's Missing?
 
-- [Contexts]: Support for `context` has been added and will be released in [3.0].
-    - _Context is an experimental React feature, but has been adopted by some libraries._
-- [Refs]: Another less common optional feature, though this one will be added in Preact in [3.0].
-    - _Relying on refs is a sign you need more, smaller components._
-- [PropTypes]: Not everyone uses them, so they aren't part of Preact's core.
-    - _**PropTypes are supported** in [preact-compat], or you can use them manually._
+- [PropType] Validation: Not everyone uses PropTypes, so they aren't part of Preact's core.
+    - _**PropTypes are fully supported** in [preact-compat], or you can use them manually._
 - [Children]: Not necessary in Preact.
-    - If you absolutely must use it, use [preact-compat].
+    - _`React.Children` is fully supported in [preact-compat]._
 - Synthetic Events: Preact's browser support target does not require this extra overhead.
-    - A full events implementation would mean more maintenance and performance concerns, and a larger API.
+    - _A full events implementation would mean more maintenance and performance concerns, and a larger API._
 
 
 ## What's Different?
 
 There are currently a couple differences between Preact and React that are more subtle:
 
-- `render()` accepts a third argument, which is the root node to _replace_, otherwise it appends. This may change slightly in [3.0], perhaps auto-detecting that a replacement render is appropriate by inspecting the root node.
-- `setState()` is asynchronous because of batching. This is intentional and should not affect the outward-facing API.
+- `render()` accepts a third argument, which is the root node to _replace_, otherwise it appends. This may change slightly in a future version, perhaps auto-detecting that a replacement render is appropriate by inspecting the root node.
+- `setState()` is asynchronous because of batching. This is intentional and does not affect the outward-facing API.
 
 
 [3.0]: https://github.com/developit/preact/milestones/3.0
+[4.0]: https://github.com/developit/preact/milestones/4.0
 [preact-compat]: https://github.com/developit/preact-compat
-[PropTypes]: https://github.com/developit/proptypes
+[PropType]: https://github.com/developit/proptypes
 [Contexts]: https://facebook.github.io/react/docs/context.html
 [Refs]: https://facebook.github.io/react/docs/more-about-refs.html
 [Children]: https://facebook.github.io/react/docs/top-level-api.html#react.children
