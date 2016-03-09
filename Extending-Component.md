@@ -8,17 +8,18 @@ In any case, just use ES2015 class inheritance to extend Preact's `Component` cl
 
 ```js
 class BoundComponent extends Component {
-	constructor(props) {
-		super(props);
-		this.bind();
-	}
-	// example: auto-bind all methods
-	bind() {
-		this.binds = {};
-		for (let i in this) {
-			this.binds[i] = this[i].bind(this);
-		}
-	}
+    // example: get bound methods
+    binds() {
+        let list = this.bind || [],
+            binds = this._binds;
+        if (!binds) {
+            binds = this._binds = {};
+            for (let i=list.length; i--; ) {
+                binds[list[i]] = this[list[i]].bind(this);
+            }
+        }
+        return binds;
+    }
 }
 ```
 
@@ -26,18 +27,19 @@ Example Usage:
 
 ```js
 class Link extends BoundComponent {
-	click() {
-		open(this.href);
-	}
-	render() {
-		let { click } = this.binds;
-		return <span onclick={ click }>{ children }</span>;
-	}
+    bind = ['click'];
+    click() {
+        open(this.props.href);
+    }
+    render({ children }) {
+        let { click } = this.binds();
+        return <span onClick={ click }>{ children }</span>;
+    }
 }
 
 render(
-	<Link href="http://example.com">Click Me</Link>,
-	document.body
+    <Link href="http://example.com">Click Me</Link>,
+    document.body
 );
 ```
 
@@ -46,10 +48,10 @@ The possibilities are endless. Here's an extended `Component` class that support
 
 ```js
 class MixedComponent extends Component {
-	constructor() {
-		super();
-		(this.mixins || []).forEach( m => Object.assign(this, m) );
-	}
+    constructor() {
+        super();
+        (this.mixins || []).forEach( m => Object.assign(this, m) );
+    }
 }
 ```
 
