@@ -61,8 +61,9 @@ class Example extends Component {
 
 ## Demonstration
 
-A working example can be seen in this Webpackbin:
-http://www.webpackbin.com/V1hyNQbpe
+[![demo](https://i.gyazo.com/a63622edbeefb2e86d6c0d9c8d66e582.gif)](http://www.webpackbin.com/V1hyNQbpe)
+
+[**View this demo on Webpackbin**](http://www.webpackbin.com/V1hyNQbpe)
 
 
 ## Real-World Examples
