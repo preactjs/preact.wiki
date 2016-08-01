@@ -1,3 +1,11 @@
+> ### ⚠️ This Documentation has Moved!
+>
+> 💁 [preactjs.com](https://preactjs.com) has the most up-to-date information.
+>
+> It provides a superset of the documentation from this wiki, and works offline! 😊
+
+---
+
 # Preact
 
 [![npm](https://img.shields.io/npm/v/preact.svg)](http://npm.im/preact)
