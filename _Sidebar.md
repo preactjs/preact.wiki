@@ -1,1 +1,1 @@
-💁 **[preactjs.com](https://preactjs.com) has the most up-to-date information**
+# 💁 All docs have moved to [preactjs.com](https://preactjs.com)
