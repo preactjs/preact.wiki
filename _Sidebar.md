@@ -1,1 +1,3 @@
-### Docs have moved: [preactjs.com](https://preactjs.com) 💁
+### Docs have moved:
+
+# [preactjs.com](https://preactjs.com) 💁
