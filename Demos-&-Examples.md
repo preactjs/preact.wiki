@@ -10,6 +10,9 @@ Built with Preact & Material Design Lite.
 Open-Source peach.cool app.  
 [Github Project](https://github.com/developit/nectarine)
 
+**[Play.cash](https://play.cash)** 🎶  
+Music lovers, rejoice. Fast, mobile-first music player in the browser.
+
 
 ## Full Demos & Examples
 
