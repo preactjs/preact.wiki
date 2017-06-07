@@ -1,1 +1,0 @@
-_**Notice:** All documentation has moved to **[preactjs.com →](https://preactjs.com)**_
