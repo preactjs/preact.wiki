@@ -1,4 +1,4 @@
-## Hydrating Text
+# Hydrating Text
 
 Hydrating DOM Text nodes is tricky, primarily because HTML cannot express adjacent text:
 
@@ -42,12 +42,15 @@ render(<div id="p">{"a"}{"c"}</div>, scratch) // p.lastChild.data = "c"
 
 Before we get into its hydration implications, it's worth calling out that this design decision was a tradeoff at the time, and is worth continually revisiting. There is memory overhead associated with constructing more Text nodes, even if the resulting rendered Text is identical. There's also potentially cases where granular Text updates could be slower than the previous merged-siblings approach, such as multiple updated adjacent Text values. Finally, it's possible that preserving Arrays of Text-only VNodes causes the containing Element VNode to fail memoization checks and re-render unncessarily, since the children Array is reconstructed every render.
 
+## The Decision
+
 However, the primary reason this design is important is that HTML merges adjacent Text siblings, but Preact X does not. When hydrating, the renderer should never perform DOM mutations (for performance reasons) - however it's generally the case that the renderer will encounter mismatched Text as a result of this difference. There are two solutions to this problem:
 
 1. bring back adjacent Text sibling merging; or
-2. change hydration to "backport" the DOM's structure onto the VNodes being hydrated
+2. "backport" the DOM's merged structure into the VDOM tree being hydrated
 
-### 1. Merge Adjacent Text Siblings
+
+### Option 1. Merge Adjacent Text Siblings
 
 Preact X is actually very sell-situated to revisit the adjacent Text sibling merging approach. Instead of mutating developer-visible VNodes, Preact now maintains a separate internal tree representation within a private `vnode._children` property. String children are converted into Text VNodes with a `type` value of `null` and `vnode.props` corresponding to their content. The renderer's flattened and normalized `vnode._children` Array is an ideal place to also perform adjacent Text merging, since it's hidden from developers and contains the necessary type information to determine when merging can occur.
 
@@ -82,7 +85,7 @@ export function toChildArray(children, callback, flattened) {
 >
 > This can be fixed by removing the `callback` codepath from `toChildArray` and modifying `diffChildren` to use a `for` loop. This was how the new diff in Preact X worked prior to release, so we know it's possible.
 
-### 2. Coerced Adjacent Text Hydration
+### Option 2. Coerced Adjacent Text Hydration
 
 First, let's illustrate how Text hydration currently works. In particular, notice that hydration must perform DOM mutations in order to "split apart" HTML-serialized Text nodes to match the Virtual DOM tree:
 
@@ -104,7 +107,7 @@ function diffElementNodes( /* snip */ ) {
   /* snip */
   if (dom == null) {
 +   if (newVNode.type === null) {
-~     // This is the codepath for creating new Text nodes, however during
++     // This is the codepath for creating new Text nodes, however during
 +     // hydration we never want to create nodes, so we bail out.
 +     // As a result, hydration only attaches/hydrates to the first Text VNode.
 +     // Any subsequent updates will trigger diffing to split it into separate nodes.
@@ -139,6 +142,7 @@ It's easiest to understand this by pretending Preact's renderer has a "pre-proce
 ```js
 // what the developer authored:
 hydrate(<div>{"a"}{"b"}</div>)
+
 // what the renderer turns it into:
 hydrate(<div>{"ab"}{null}</div>)
 ```
@@ -148,7 +152,7 @@ Eventually, the renderer needs to correct this and create the Text nodes as defi
 Effectively, the next `render()` will explode the collapsed Text node back out into its parts automatically, because it will see that there is a difference between the old and new children:
 
 ```js
-render(<div id="p">{"a"}{"b"}</div>) <-- p.firstChild.data="a", p.append("b")
+render(<div id="p">{"a"}{"b"}</div>) // mutations:  p.firstChild.data="a", p.append("b")
 ```
 
 Notice that the first text VNode's text is corrected in-place, whereas the remaining VNodes are created anew. This is actually the exact same operations that are currently performed during `hydrate()` - they're just deferred until the first side-effecting render pass after hydration has completed.
